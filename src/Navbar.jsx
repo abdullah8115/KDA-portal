@@ -1,10 +1,11 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Navbar() {
   return (
     <nav className="w-full bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between sticky top-0 z-50">
-      <div className="flex items-center gap-3">
-        {/* Real KDA Logo */}
+      {/* Clicking the logo/title now goes back to Landing Page (/) */}
+      <Link to="/" className="flex items-center gap-3">
         <div className="w-12 h-12 flex items-center justify-center overflow-hidden">
           <img 
             src="/KDA_logo.jpg" 
@@ -16,12 +17,19 @@ export default function Navbar() {
           <h1 className="text-sm font-bold text-slate-900 leading-tight">KARACHI DEVELOPMENT AUTHORITY</h1>
           <p className="text-[10px] text-teal-600 font-bold uppercase tracking-widest">Commissioner Office Portal</p>
         </div>
-      </div>
+      </Link>
 
       <div className="hidden md:flex items-center gap-6">
-        <span className="text-sm font-medium text-teal-600 border-b-2 border-teal-600 pb-1 cursor-pointer">Report Issue</span>
-        <span className="text-sm font-medium text-slate-500 hover:text-teal-600 cursor-pointer">Track Status</span>
-        <span className="text-sm font-medium text-slate-500 hover:text-teal-600 cursor-pointer">Projects</span>
+        <Link to="/report" className="text-sm font-medium text-slate-500 hover:text-teal-600 cursor-pointer transition-colors">
+          Report Issue
+        </Link>
+        {/* Placeholder for future page */}
+        <span className="text-sm font-medium text-slate-500 hover:text-teal-600 cursor-pointer transition-colors">
+          Track Status
+        </span>
+        <Link to="/projects" className="text-sm font-medium text-slate-500 hover:text-teal-600 cursor-pointer transition-colors">
+          Projects
+        </Link>
       </div>
 
       <div className="flex items-center gap-3">
